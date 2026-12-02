@@ -1,3 +1,4 @@
+///pode roubar
 const firebaseConfig = {
   apiKey: "AIzaSyBBq6YZ6_3FyWPTIFI0gwg1AYtU8fq9M2A",
   authDomain: "guapos-57622.firebaseapp.com",
