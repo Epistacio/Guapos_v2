@@ -1,10 +1,12 @@
 // Guarda o app no aparelho para abrir sem internet. A lista de arquivos é preenchida no build.
-const VERSION = 'guapos-v2-2'
-const ARQUIVOS = ["./assets/index-Dm127LXm.js","./assets/index.esm-CnqfNSL8.js","./assets/index.esm-HepDqgZl.js","./assets/index.esm-imShkIkx.js","./assets/index.esm-rgndYosk.js","./assets/archivo-latin-ext-wdth-normal-7khWdh9v.woff2","./assets/archivo-latin-wdth-normal-DY7AcnAa.woff2","./assets/archivo-vietnamese-wdth-normal-rJmnGBSt.woff2","./assets/index-B8cAGOI5.css","./assets/jetbrains-mono-cyrillic-500-normal-DJqRU3vO.woff","./assets/jetbrains-mono-cyrillic-500-normal-DmUKJPL_.woff2","./assets/jetbrains-mono-cyrillic-600-normal-8K4wrrwR.woff","./assets/jetbrains-mono-cyrillic-600-normal-EVf6-Yzo.woff2","./assets/jetbrains-mono-greek-500-normal-D7SFKleX.woff","./assets/jetbrains-mono-greek-500-normal-JpySY46c.woff2","./assets/jetbrains-mono-greek-600-normal-H7WoG9Et.woff2","./assets/jetbrains-mono-greek-600-normal-mc2nkWzM.woff","./assets/jetbrains-mono-latin-500-normal-BWZEU5yA.woff2","./assets/jetbrains-mono-latin-500-normal-CJOVTJB7.woff","./assets/jetbrains-mono-latin-600-normal-BfsvjouI.woff","./assets/jetbrains-mono-latin-600-normal-C8RAYTDA.woff2","./assets/jetbrains-mono-latin-ext-500-normal-Cut-4mMH.woff2","./assets/jetbrains-mono-latin-ext-500-normal-ckzbgY84.woff","./assets/jetbrains-mono-latin-ext-600-normal-BfB_LPfz.woff2","./assets/jetbrains-mono-latin-ext-600-normal-DObL3zCW.woff","./assets/jetbrains-mono-vietnamese-500-normal-DNRqzVM1.woff","./assets/jetbrains-mono-vietnamese-600-normal-OWROknRo.woff"]
+const VERSION = 'guapos-v2-3'
+// a versão antiga (Old) mora em ./old/ e tem o próprio service worker: não mexer nela
+const OLD = new URL('./old/', self.registration.scope).href
+const ARQUIVOS = ["./assets/index-B-RRFglA.js","./assets/index.esm-CnqfNSL8.js","./assets/index.esm-HepDqgZl.js","./assets/index.esm-imShkIkx.js","./assets/index.esm-rgndYosk.js","./assets/index-DelgQeot.css"]
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest', './icone.svg', './icone-192.png', './icone-512.png', './apple-touch-icon.png', ...ARQUIVOS]).then(() => c.add('./firebase-config.js').catch(() => {}))).then(() => self.skipWaiting())) })
-self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim())) })
+self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('guapos-v2-') && k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim())) })
 self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin || e.request.url.startsWith(OLD)) return
   e.respondWith(fetch(e.request).then((r) => {
     if (r.ok) { const copia = r.clone(); caches.open(VERSION).then((c) => c.put(e.request, copia)) }
     return r
