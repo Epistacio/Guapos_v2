@@ -2574,19 +2574,13 @@ html[data-theme^=liquid] .pfield input.pfinp{background:transparent}
 @keyframes sv-festa{0%{transform:rotate(0) scale(1)}35%{transform:rotate(200deg) scale(1.16)}100%{transform:rotate(360deg) scale(1)}}
 @media (prefers-reduced-motion:reduce){.simb-vivo,.simb-vivo .sv-arco{transition:none}.simb-vivo[class*=brilho-] .sv-arco{filter:none}.simb-vivo[data-festa] .sv{animation:none}}
 
-/* ── troca de aba como no New ── */
+/* ── troca de aba como no New: entra deslizando do lado da aba escolhida ── */
 @media(prefers-reduced-motion:no-preference){
-  html[data-vt=area] .pg.on{view-transition-name:tela;animation:none}
-  ::view-transition-old(tela){animation:vt-sai .16s ease-in both}
-  ::view-transition-new(tela){animation:vt-entra .34s cubic-bezier(.2,.8,.2,1) .1s both}
-  html[data-dir=tras]::view-transition-old(tela){animation-name:vt-sai-tras}
-  html[data-dir=tras]::view-transition-new(tela){animation-name:vt-entra-tras}
-  ::view-transition-old(root),::view-transition-new(root){animation:none}
+  html[data-dir][data-dir] .pg.on{animation:pg-entra .34s cubic-bezier(.2,.8,.2,1) both}
+  html[data-dir=tras][data-dir=tras] .pg.on{animation-name:pg-entra-tras}
 }
-@keyframes vt-sai{to{opacity:0;transform:translateX(-14px)}}
-@keyframes vt-entra{from{opacity:0;transform:translateX(18px)}}
-@keyframes vt-sai-tras{to{opacity:0;transform:translateX(14px)}}
-@keyframes vt-entra-tras{from{opacity:0;transform:translateX(-18px)}}
+@keyframes pg-entra{from{opacity:0;transform:translateX(18px)}}
+@keyframes pg-entra-tras{from{opacity:0;transform:translateX(-18px)}}
 /* ── arrastar tarefa sem selecionar texto (sem a parte azul) ── */
 .tk{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .tk input,.tk textarea{-webkit-user-select:text;user-select:text}
@@ -4692,14 +4686,8 @@ document.addEventListener('keydown',e=>{
 const ORDEM_ABAS=['dash','habits','tasks','fin','saude','perfil'];
 function go(id){
   if(!PID)return; // nada para mostrar antes de escolher o perfil
-  // troca de aba com a mesma transição do New (desliza para o lado da aba escolhida)
-  if(curPage&&curPage!==id&&!go._vt&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.getElementById('page-'+curPage)?.classList.contains('on')){
-    const r=document.documentElement;r.dataset.vt='area';r.dataset.dir=ORDEM_ABAS.indexOf(id)<ORDEM_ABAS.indexOf(curPage)?'tras':'frente';
-    // o callback roda depois (assíncrono): a trava fica dentro dele, senão cada go() abriria outra transição
-    const trocar=()=>{go._vt=true;try{go(id)}finally{go._vt=false}};
-    let t;try{t=document.startViewTransition(trocar)}catch(_){delete r.dataset.vt;delete r.dataset.dir;return trocar()}
-    t.finished.finally(()=>{delete r.dataset.vt;delete r.dataset.dir});return;
-  }
+  // troca de aba como no New: a tela nova entra deslizando do lado da aba escolhida (uma animação só, sem fotos da tela)
+  if(curPage&&curPage!==id)document.documentElement.dataset.dir=ORDEM_ABAS.indexOf(id)<ORDEM_ABAS.indexOf(curPage)?'tras':'frente';
   const changed=curPage!==id;
   curPage=id;
   document.body.dataset.pg=id; // cor da área
