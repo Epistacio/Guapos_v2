@@ -2,7 +2,7 @@
 // Enquanto ficar null, o app funciona só neste aparelho: sem login e sem sincronizar.
 // Este arquivo NÃO vai no build (dist/): o que está publicado no GitHub não é apagado ao publicar uma versão nova.
 // Veja COMO-COLOCAR-NO-FIREBASE.md.
-const firebaseConfig = {
+window.GUAPOS_FIREBASE = const firebaseConfig = {
   apiKey: "AIzaSyBBq6YZ6_3FyWPTIFI0gwg1AYtU8fq9M2A",
   authDomain: "guapos-57622.firebaseapp.com",
   projectId: "guapos-57622",
