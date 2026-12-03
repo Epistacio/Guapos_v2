@@ -4145,7 +4145,7 @@ async function afterLogin(){
   showGate('loading','Carregando perfis…');
   window.__bootStage='lendo os perfis';
   perfis=await loadProfiles();
-  if(perfis.length<2){showGate('setup');return}
+  if(!perfis.length){showGate('setup');return}
   if(hasLegacy()&&!rawGet('g_migrado',false)){showGate('migrate');return}
   // abre direto no perfil usado por último neste aparelho; para mudar: Perfil › Trocar perfil
   const ultimo=rawGet('g_last',null);
@@ -4153,7 +4153,7 @@ async function afterLogin(){
   showGate('picker');
 }
 async function loadProfiles(){
-  if(!Sync.on)return rawGet('g_perfis',[]);
+  if(!Sync.on){const p=rawGet('g_perfis',[]);return p.length?p:rawGet('v2_perfis',[])}
   const cacheKey='g_perfis_'+Sync.uid;
   try{const d=await withTimeout(Sync.account().get(),10000);const p=(d.exists&&d.data().perfis)||[];rawSet(cacheKey,p);return p}
   catch(e){return rawGet(cacheKey,[])}
@@ -4259,14 +4259,21 @@ function resetSession(){
   if(sd&&!window.__saudeReact)sd.value='';
   curPage='dash';
 }
+// o cadastro feito no New vale aqui: sem nuvem, traz os dados do New quando este perfil ainda não tem nada no Old
+function trazerDoNew(pid){
+  if(Sync.on)return;
+  if(rawGet(chaveLocal(pid,'cfg'),null)!==null||rawGet('v2_'+pid+'_cfg',null)===null)return;
+  DATA_KEYS.forEach(k=>{const v=rawGet('v2_'+pid+'_'+k,null);if(v!==null)rawSet(chaveLocal(pid,k),v)});
+}
 async function enterProfile(pid){
   Sync.flush();Sync.stop();
   PID=pid;rawSet('g_last',pid);
+  trazerDoNew(pid);
   resetSession();loadState();
   if(Sync.on&&Sync.uid){showGate('loading','Sincronizando '+profName(pid)+'…');await Sync.listen(pid);checkFinReset()}
   hideGate();buzz(10);
   migrarFin();
-  if(needsOnb()||!habits.length)openOnb();
+  if(needsOnb())openOnb();
   else{ensureMonthly();go(paginaInicial())}
   arquivarTarefas();
 }
@@ -4429,7 +4436,7 @@ function setupLongPress(el,cb){
 // ════════════════════════════════
 // ONBOARDING
 // ════════════════════════════════
-function needsOnb(){return !cfg||!cfg.onboarded}
+function needsOnb(){return !cfg||cfg.cadastro==='pendente'||!(cfg.onboarded||cfg.cadastro==='feito')}
 function openOnb(){
   onbStep=1;
   document.getElementById('onb-sub1').textContent='Leva menos de um minuto. '+(Sync.on
@@ -4530,7 +4537,7 @@ function finishOnb(){
     pesoInicial:peso,metaPeso:meta,
     salario:sal,diaPag:Math.min(31,Math.max(1,diaPag)),
     va:va,diaVA:Math.min(31,Math.max(1,diaVA)),
-    onboarded:true,criadoEm:today()
+    onboarded:true,cadastro:'feito',criadoEm:today()
   };
   ss('e2_cfg',cfg);
   habits=sugList.filter(s=>s.on).map(s=>({id:s.id,name:s.name}));
