@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default" id="meta-sb">
@@ -297,6 +297,7 @@ html:not([data-theme^=neon]) .cfg-row{display:flex;align-items:center;justify-co
 html:not([data-theme^=neon]) .cfg-row .cfg-t{font-size:14.5px;font-weight:600}
 html:not([data-theme^=neon]) .cfg-row .cfg-s{font-size:12px;color:var(--t2)}
 html:not([data-theme^=neon]) .cfg-row input{width:110px;text-align:right;flex-shrink:0;padding:10px 12px}
+html:not([data-theme^=neon]) .cfg-row select{width:auto;flex-shrink:0;padding:10px 36px 10px 12px}
 
 /* ── FRASE DO DIA ── */
 html:not([data-theme^=neon]) .banner{position:relative;overflow:hidden;border-radius:var(--rad);padding:18px 18px 18px 20px;margin-bottom:12px;background:var(--s1);border:1px solid var(--br2);display:flex;align-items:flex-start;gap:14px;min-width:0;box-shadow:var(--sh)}
@@ -1080,6 +1081,7 @@ html[data-theme^=neon] .cfg-row{display:flex;align-items:center;justify-content:
 html[data-theme^=neon] .cfg-row .cfg-t{font-size:13.5px;font-weight:600}
 html[data-theme^=neon] .cfg-row .cfg-s{font-size:11px;color:var(--t2)}
 html[data-theme^=neon] .cfg-row input{width:100px;text-align:right;flex-shrink:0;padding:10px 12px}
+html[data-theme^=neon] .cfg-row select{width:auto;flex-shrink:0;padding:10px 36px 10px 12px}
 
 /* ── BANNER ── */
 html[data-theme^=neon] .banner{position:relative;overflow:hidden;border-radius:var(--rad);padding:15px 16px;margin-bottom:12px;background:radial-gradient(70% 120% at 0% 0%,rgba(var(--n1),.16),transparent 60%),rgba(12,16,23,.7);border:1px solid rgba(var(--n2),.18);display:flex;align-items:center;gap:13px;min-width:0;box-shadow:0 0 30px -14px rgba(var(--n2),.5)}
@@ -2571,8 +2573,34 @@ html[data-theme^=liquid] .pfield input.pfinp{background:transparent}
 .simb-vivo[data-festa] .sv{animation:sv-festa 1.1s cubic-bezier(.2,.8,.2,1)}
 @keyframes sv-festa{0%{transform:rotate(0) scale(1)}35%{transform:rotate(200deg) scale(1.16)}100%{transform:rotate(360deg) scale(1)}}
 @media (prefers-reduced-motion:reduce){.simb-vivo,.simb-vivo .sv-arco{transition:none}.simb-vivo[class*=brilho-] .sv-arco{filter:none}.simb-vivo[data-festa] .sv{animation:none}}
+
+/* ── troca de aba como no New ── */
+@media(prefers-reduced-motion:no-preference){
+  html[data-vt=area] .pg.on{view-transition-name:tela;animation:none}
+  ::view-transition-old(tela){animation:vt-sai .16s ease-in both}
+  ::view-transition-new(tela){animation:vt-entra .34s cubic-bezier(.2,.8,.2,1) .1s both}
+  html[data-dir=tras]::view-transition-old(tela){animation-name:vt-sai-tras}
+  html[data-dir=tras]::view-transition-new(tela){animation-name:vt-entra-tras}
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+}
+@keyframes vt-sai{to{opacity:0;transform:translateX(-14px)}}
+@keyframes vt-entra{from{opacity:0;transform:translateX(18px)}}
+@keyframes vt-sai-tras{to{opacity:0;transform:translateX(14px)}}
+@keyframes vt-entra-tras{from{opacity:0;transform:translateX(-18px)}}
+/* ── arrastar tarefa sem selecionar texto (sem a parte azul) ── */
+.tk{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tk input,.tk textarea{-webkit-user-select:text;user-select:text}
+body.arrastando,body.arrastando *{-webkit-user-select:none!important;user-select:none!important;cursor:grabbing}
+/* ── celular: tela de aplicativo, sem puxar além das bordas ── */
+@media(pointer:coarse){
+  html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{touch-action:manipulation}
+}
+/* ── campos de data cabem na tela ── */
+input[type=date],input[type=month]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;text-align:left}
+input[type=date]::-webkit-date-and-time-value,input[type=month]::-webkit-date-and-time-value{text-align:left}
 </style>
-  <script type="module" crossorigin src="./assets/index-DbQDlfdj.js"></script>
+  <script type="module" crossorigin src="./assets/index-BxVVfqqe.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-CjlNt6MZ.css">
 </head>
 <body>
@@ -2664,12 +2692,16 @@ html[data-theme^=liquid] .pfield input.pfinp{background:transparent}
 
   <div class="onb-pane" data-pane="3">
     <h2>Sua renda fixa</h2>
-    <div class="onb-sub">O salário entra sozinho como receita todo mês, no dia que você informar.</div>
+    <div class="onb-sub">O salário entra sozinho como receita todo mês, no dia em que ele cai.</div>
     <div class="fgrp">
       <label class="flbl" for="onb-sal">Salário líquido (R$)</label>
       <input type="number" id="onb-sal" step="0.01" inputmode="decimal" placeholder="Valor líquido">
     </div>
     <div class="fgrp">
+      <label class="flbl" for="onb-sal-quando">Quando cai</label>
+      <select id="onb-sal-quando" onchange="onbQuando()"><option value="util">5º dia útil</option><option value="dia">Dia fixo</option><option value="sexta">Última sexta</option></select>
+    </div>
+    <div class="fgrp" id="onb-sal-dia-grp">
       <label class="flbl" for="onb-sal-dia">Dia do pagamento</label>
       <input type="number" id="onb-sal-dia" min="1" max="31" inputmode="numeric" placeholder="Dia">
     </div>
@@ -3366,13 +3398,13 @@ html[data-theme^=liquid] .pfield input.pfinp{background:transparent}
             <input type="number" id="cfg-salario" step="0.01" inputmode="decimal" placeholder="R$" oninput="saveCfg()">
           </div>
           <div class="cfg-row">
+            <div style="min-width:0"><div class="cfg-t">Quando cai</div><div class="cfg-s" id="cfg-sal-quando-dica"></div></div>
+            <select id="cfg-sal-quando" onchange="saveCfg()" aria-label="Quando o salário cai"><option value="util">5º dia útil</option><option value="dia">Dia fixo</option><option value="sexta">Última sexta</option></select>
+          </div>
+          <div class="cfg-row" id="cfg-dia-pag-row">
             <div style="min-width:0"><div class="cfg-t">Dia do pagamento</div><div class="cfg-s">Lança a receita sozinho</div></div>
             <input type="number" id="cfg-dia-pag" min="1" max="31" inputmode="numeric" placeholder="Dia" oninput="saveCfg()">
           </div>
-          <label class="cfg-row cfg-check" for="cfg-sal-util">
-            <div style="min-width:0"><div class="cfg-t">Até o 5º dia útil</div><div class="cfg-s">Se você não marcar antes, o salário entra sozinho no 5º dia útil (de segunda a sexta, sem feriados)</div></div>
-            <input type="checkbox" id="cfg-sal-util" onchange="saveCfg()">
-          </label>
           <div class="divider" style="margin:0"></div>
           <div class="cfg-row">
             <div style="min-width:0"><div class="cfg-t">Vale alimentação</div><div class="cfg-s">Valor da recarga</div></div>
@@ -3398,7 +3430,6 @@ html[data-theme^=liquid] .pfield input.pfinp{background:transparent}
   <div class="bni on" data-nav="dash" onclick="go('dash')" id="nav-dash"><span>Início</span></div>
   <div class="bni" data-nav="habits" onclick="go('habits')" id="nav-habits"><span>Hábitos</span></div>
   <div class="bni" data-nav="tasks" onclick="go('tasks')" id="nav-tasks"><span>Tarefas</span></div>
-  <span class="bni-novo" id="nav-novo" aria-hidden="true"></span>
   <div class="bni" data-nav="fin" onclick="go('fin')" id="nav-fin"><span>Finanças</span></div>
   <div class="bni" data-nav="saude" onclick="go('saude')" id="nav-saude"><span>Saúde</span></div>
   <div class="bni" data-nav="perfil" onclick="go('perfil')" id="nav-perfil"><span>Perfil</span></div>
@@ -4145,10 +4176,11 @@ async function afterLogin(){
   showGate('loading','Carregando perfis…');
   window.__bootStage='lendo os perfis';
   perfis=await loadProfiles();
-  if(!perfis.length){showGate('setup');return}
+  if(!perfis.length){if(hasLegacy())showGate('setup');else cadastroNoNew();return}
   if(hasLegacy()&&!rawGet('g_migrado',false)){showGate('migrate');return}
   // abre direto no perfil usado por último neste aparelho; para mudar: Perfil › Trocar perfil
-  const ultimo=rawGet('g_last',null);
+  // sem um perfil usado aqui ainda: o que estava aberto no New, ou o único que existe
+  const ultimo=rawGet('g_last',null)||rawGet('v2_atual',null)||(perfis.length===1?perfis[0].id:null);
   if(ultimo&&perfis.some(p=>p.id===ultimo)){await enterProfile(ultimo);return}
   showGate('picker');
 }
@@ -4262,8 +4294,12 @@ function resetSession(){
 // o cadastro feito no New vale aqui: sem nuvem, traz os dados do New quando este perfil ainda não tem nada no Old
 function trazerDoNew(pid){
   if(Sync.on)return;
-  if(rawGet(chaveLocal(pid,'cfg'),null)!==null||rawGet('v2_'+pid+'_cfg',null)===null)return;
+  const meu=rawGet(chaveLocal(pid,'cfg'),null);
+  if((meu&&(meu.onboarded||meu.cadastro==='feito')&&meu.cadastro!=='pendente')||rawGet('v2_'+pid+'_cfg',null)===null)return;
   DATA_KEYS.forEach(k=>{const v=rawGet('v2_'+pid+'_'+k,null);if(v!==null)rawSet(chaveLocal(pid,k),v)});
+  // o New guarda o nome só no perfil: o Old precisa dele no cadastro (senão vira "você" na primeira edição)
+  const c=rawGet(chaveLocal(pid,'cfg'),{}),p=rawGet('v2_perfis',[]).find(x=>x.id===pid);
+  if(!c.nome&&p&&p.nome)rawSet(chaveLocal(pid,'cfg'),{...c,nome:p.nome});
 }
 async function enterProfile(pid){
   Sync.flush();Sync.stop();
@@ -4273,8 +4309,8 @@ async function enterProfile(pid){
   if(Sync.on&&Sync.uid){showGate('loading','Sincronizando '+profName(pid)+'…');await Sync.listen(pid);checkFinReset()}
   hideGate();buzz(10);
   migrarFin();
-  if(needsOnb())openOnb();
-  else{ensureMonthly();go(paginaInicial())}
+  if(needsOnb()){cadastroNoNew();return}
+  ensureMonthly();go(paginaInicial());
   arquivarTarefas();
 }
 const PAGINAS=['dash','habits','tasks','fin','saude','perfil'];
@@ -4392,6 +4428,8 @@ function aplicarTema(){
 }
 // Versão do app: "New" (o Guapos v2, na pasta de cima) ou "Old" (este app, publicado em /old). A escolha fica neste aparelho ('g_versao').
 function trocarVersao(v){try{localStorage.setItem('g_versao',v)}catch(e){}if(v==='new')location.href='../'}
+// Sem cadastro feito, o Old não abre: o primeiro acesso é sempre no New, que depois vale aqui também
+function cadastroNoNew(){try{localStorage.setItem('g_versao','new')}catch(e){}location.replace('../')}
 function setTema(t){
   if(!TEMAS.includes(t))return;
   try{localStorage.setItem('g_tema',t)}catch(e){}
@@ -4447,6 +4485,8 @@ function openOnb(){
   document.getElementById('onb-meta').value=cfg.metaPeso||'';
   document.getElementById('onb-sal').value=cfg.salario||'';
   document.getElementById('onb-sal-dia').value=cfg.diaPag||'';
+  document.getElementById('onb-sal-quando').value=GuaposDominio.financas.quandoSalario(cfg);
+  onbQuando();
   document.getElementById('onb-va').value=cfg.va!=null?cfg.va:'';
   document.getElementById('onb-va-dia').value=cfg.diaVA||'';
   initSug();
@@ -4509,7 +4549,7 @@ function onbValid(){
   if(onbStep===3){
     const s=num('onb-sal'),d=num('onb-sal-dia');
     if(s===null||s<0){onbErr('Informe o valor do salário (use 0 se não tiver).');return false}
-    if(s>0&&(d===null||d<1||d>31)){onbErr('Informe o dia do pagamento, de 1 a 31.');return false}
+    if(s>0&&document.getElementById('onb-sal-quando').value==='dia'&&(d===null||d<1||d>31)){onbErr('Informe o dia do pagamento, de 1 a 31.');return false}
   }
   if(onbStep===4){
     const v=num('onb-va'),d=num('onb-va-dia');
@@ -4526,6 +4566,7 @@ function onbNext(){
   if(onbStep<5){onbStep++;renderOnb();window.scrollTo(0,0);return}
   finishOnb();
 }
+function onbQuando(){document.getElementById('onb-sal-dia-grp').style.display=document.getElementById('onb-sal-quando').value==='dia'?'':'none'}
 function onbBack(){if(onbStep>1){onbStep--;renderOnb()}}
 function finishOnb(){
   const peso=num('onb-peso'),meta=num('onb-meta');
@@ -4539,6 +4580,7 @@ function finishOnb(){
     va:va,diaVA:Math.min(31,Math.max(1,diaVA)),
     onboarded:true,cadastro:'feito',criadoEm:today()
   };
+  guardarQuando(document.getElementById('onb-sal-quando').value);
   ss('e2_cfg',cfg);
   habits=sugList.filter(s=>s.on).map(s=>({id:s.id,name:s.name}));
   ss('e2_habits',habits);
@@ -4647,8 +4689,17 @@ document.addEventListener('keydown',e=>{
   const n=e.key==='Home'?0:e.key==='End'?bs.length-1:(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length;
   e.preventDefault();bs[n].click();bs[n].focus();
 });
+const ORDEM_ABAS=['dash','habits','tasks','fin','saude','perfil'];
 function go(id){
   if(!PID)return; // nada para mostrar antes de escolher o perfil
+  // troca de aba com a mesma transição do New (desliza para o lado da aba escolhida)
+  if(curPage&&curPage!==id&&!go._vt&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.getElementById('page-'+curPage)?.classList.contains('on')){
+    const r=document.documentElement;r.dataset.vt='area';r.dataset.dir=ORDEM_ABAS.indexOf(id)<ORDEM_ABAS.indexOf(curPage)?'tras':'frente';
+    // o callback roda depois (assíncrono): a trava fica dentro dele, senão cada go() abriria outra transição
+    const trocar=()=>{go._vt=true;try{go(id)}finally{go._vt=false}};
+    let t;try{t=document.startViewTransition(trocar)}catch(_){delete r.dataset.vt;delete r.dataset.dir;return trocar()}
+    t.finished.finally(()=>{delete r.dataset.vt;delete r.dataset.dir});return;
+  }
   const changed=curPage!==id;
   curPage=id;
   document.body.dataset.pg=id; // cor da área
@@ -4861,7 +4912,7 @@ function diasPara(dia){
 function renderEntradas(){
   const box=document.getElementById('d-entradas');if(!box)return;
   const rows=[];
-  if(cfg.salario>0){const dia=cfg.salarioUtil?+GuaposDominio.financas.dataSalario({cfg},curMes(),curAno()).slice(8):cfg.diaPag;rows.push({i:'case',n:'Salário',s:(cfg.salarioUtil?'Até o 5º dia útil':'Dia '+cfg.diaPag)+' · '+diasPara(dia),v:cfg.salario,c:'var(--g)'})}
+  if(cfg.salario>0){const dia=+GuaposDominio.financas.dataSalario({cfg},curMes(),curAno()).slice(8);rows.push({i:'case',n:'Salário',s:GuaposDominio.financas.rotuloSalario(cfg)+' · '+diasPara(dia),v:cfg.salario,c:'var(--g)'})}
   if(cfg.va>0)rows.push({i:'card',n:'Vale alimentação',s:'Dia '+cfg.diaVA+' · '+diasPara(cfg.diaVA),v:cfg.va,c:'var(--c)'});
   const extras=receitasMes().filter(r=>r.origem!=='auto-salario').reduce((a,r)=>a+parseFloat(r.valor||0),0);
   if(extras>0)rows.push({i:'star',n:'Renda extra lançada',s:'Trabalhos e conversões do mês',v:extras,c:'var(--y)'});
@@ -5507,6 +5558,7 @@ function startDrag(e){
   const rects=items.map(x=>x.getBoundingClientRect()),startY=e.clientY,step=rects[idx].height+8;
   let to=idx;
   el.classList.add('dragging');items.forEach(x=>{if(x!==el)x.classList.add('slide')});
+  document.body.classList.add('arrastando');try{getSelection().removeAllRanges()}catch(_){}
   try{grip.setPointerCapture(e.pointerId)}catch(_){}
   buzz(8);
   const move=ev=>{
@@ -5523,7 +5575,7 @@ function startDrag(e){
   };
   const up=()=>{
     grip.removeEventListener('pointermove',move);grip.removeEventListener('pointerup',up);grip.removeEventListener('pointercancel',up);
-    items.forEach(x=>{x.style.transform='';x.classList.remove('dragging','slide')});
+    items.forEach(x=>{x.style.transform='';x.classList.remove('dragging','slide')});document.body.classList.remove('arrastando');
     if(to!==idx){
       const ids=items.map(x=>x.dataset.id),[m]=ids.splice(idx,1);ids.splice(to,0,m);
       const pos=ids.map(i=>tasks.findIndex(t=>t.id===i)).sort((a,b)=>a-b),objs=ids.map(findTask);
@@ -6928,8 +6980,8 @@ function renderPerfilLegado(){
   document.getElementById('cfg-saldo-ini').value=cfg.saldoInicial||'';
   document.getElementById('cfg-salario').value=cfg.salario||'';
   document.getElementById('cfg-dia-pag').value=cfg.diaPag||'';
-  document.getElementById('cfg-dia-pag').disabled=!!cfg.salarioUtil;
-  document.getElementById('cfg-sal-util').checked=!!cfg.salarioUtil;
+  document.getElementById('cfg-sal-quando').value=GuaposDominio.financas.quandoSalario(cfg);
+  mostrarQuandoCfg();
   document.getElementById('cfg-va').value=cfg.va!=null?cfg.va:'';
   document.getElementById('cfg-dia-va').value=cfg.diaVA||'';
 }
@@ -6940,8 +6992,8 @@ function saveCfg(){
   if(isFinite(si)&&si!==0&&Math.abs(si)<=1e8)cfg.saldoInicial=Math.round(si*100)/100;else delete cfg.saldoInicial;
   cfg.salario=parseFloat(document.getElementById('cfg-salario').value)||0;
   cfg.diaPag=Math.min(31,Math.max(1,parseInt(document.getElementById('cfg-dia-pag').value)||1));
-  if(document.getElementById('cfg-sal-util').checked)cfg.salarioUtil=true;else delete cfg.salarioUtil;
-  document.getElementById('cfg-dia-pag').disabled=!!cfg.salarioUtil;
+  guardarQuando(document.getElementById('cfg-sal-quando').value);
+  mostrarQuandoCfg();
   cfg.va=parseFloat(document.getElementById('cfg-va').value)||0;
   cfg.diaVA=Math.min(31,Math.max(1,parseInt(document.getElementById('cfg-dia-va').value)||1));
   cfg.onboarded=true;
@@ -6950,6 +7002,18 @@ function saveCfg(){
   ensureMonthly();
 }
 let cfgToastT=null;
+// Quando o salário cai: as mesmas três opções do New (salarioQuando). salarioUtil continua ligado no 5º dia útil, que entra sozinho.
+const DICA_QUANDO={util:'Se você não marcar antes, entra sozinho no 5º dia útil (de segunda a sexta, sem feriados)',dia:'Todo mês no mesmo dia',sexta:'Na última sexta-feira de cada mês'};
+function guardarQuando(q){
+  if(!DICA_QUANDO[q])q='dia';
+  cfg.salarioQuando=q;
+  if(q==='util')cfg.salarioUtil=true;else delete cfg.salarioUtil;
+}
+function mostrarQuandoCfg(){
+  const q=document.getElementById('cfg-sal-quando').value;
+  document.getElementById('cfg-dia-pag-row').style.display=q==='dia'?'':'none';
+  document.getElementById('cfg-sal-quando-dica').textContent=DICA_QUANDO[q]||'';
+}
 
 // ════════════════════════════════
 // EXPORT / IMPORT
@@ -7088,14 +7152,8 @@ function contaPerto(){
   try{if(finLocked())return false;const lim=new Date();lim.setDate(lim.getDate()+3);
     const l=`${lim.getFullYear()}-${pad(lim.getMonth()+1)}-${pad(lim.getDate())}`;return contasAbertas().some(x=>x.venc&&x.venc<=l)}catch(e){return false}
 }
-function atualizarSimbolo(){
-  const foco=['fin','tasks','habits','saude'].includes(curPage)?curPage:null,alerta=PID?contaPerto():false;
-  [['appbar-logo',false],['side-logo',false],['nav-novo',false]].forEach(([id,mais])=>{const el=document.getElementById(id);if(!el)return;
-    el.classList.add('simb-vivo');el.dataset.estado=alerta?'alerta':'normal';
-    if(el.dataset.foco!==String(foco)||!el.querySelector('.sv')){el.dataset.foco=String(foco);el.innerHTML=simboloSvg(foco,mais)}
-    else el.querySelectorAll('.sv-arco').forEach((c,i)=>{const n=simboloSvg(foco,mais).match(/style="([^"]+)"/g)[i];c.setAttribute('style',n.slice(7,-1))});
-  });
-}
+// o símbolo dinâmico saiu: os logos ficam fixos (ic('checkc')) e não há mais o símbolo vivo na barra
+function atualizarSimbolo(){}
 // Concluir algo acende o arco da área por um instante; fechar o dia (todos os hábitos ou todas as tarefas) faz a festa: arcos iguais, um giro e um pulo.
 let simbBrilhoT,simbFestaT;
 function simbBrilho(area){
@@ -7200,15 +7258,14 @@ if(typeof Chart!=='undefined'){
 }
 setIco('nav-saude','heart','Saúde');
 setIco('nav-perfil','user','Perfil');
-document.getElementById('nav-novo').innerHTML=simboloSvg(null,false);
 document.getElementById('appbar-novo').innerHTML=ic('plus')+'<span>Novo</span>';
-document.getElementById('appbar-logo').innerHTML=simboloSvg(null,false);
+document.getElementById('appbar-logo').innerHTML=ic('checkc');
 [['tarefa','list'],['habito','checksq'],['gasto','cart'],['entrada','dollar'],['conta','repeat'],['peso','scale']].forEach(([k,i])=>{document.getElementById('novo-i-'+k).innerHTML=ic(i)});
 [['dash','grid','Início'],['habits','checksq','Hábitos'],['tasks','list','Tarefas'],['fin','dollar','Finanças'],['saude','heart','Saúde'],['perfil','user','Perfil']]
   .forEach(([k,i,t],n)=>{setIco('snav-'+k,i,t);const el=document.getElementById('snav-'+k);el.title=`${t} (${n+1})`;el.setAttribute('aria-keyshortcuts',String(n+1))});
 document.getElementById('tb-ico').innerHTML=ic('plus');
 document.getElementById('tb-gasto').innerHTML=ic('plus')+'<span>Gasto</span><kbd aria-hidden="true">G</kbd>';
-document.getElementById('side-logo').innerHTML=simboloSvg(null,false);
+document.getElementById('side-logo').innerHTML=ic('checkc');
 document.getElementById('snack-btn').textContent='Desfazer';
 renderCatChips();
 setupSheets();a11yScan();aplicarTema();
