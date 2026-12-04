@@ -1,8 +1,8 @@
 // Guarda o app no aparelho para abrir sem internet. A lista de arquivos é preenchida no build.
-const VERSION = 'guapos-v2-13'
+const VERSION = 'guapos-v2-14'
 // a versão antiga (Old) mora em ./old/ e tem o próprio service worker: não mexer nela
 const OLD = new URL('./old/', self.registration.scope).href
-const ARQUIVOS = ["./assets/index-Dp4_PW7d.js","./assets/index.esm-CnqfNSL8.js","./assets/index.esm-HepDqgZl.js","./assets/index.esm-imShkIkx.js","./assets/index.esm-rgndYosk.js","./assets/index-CUhNUH-e.css"]
+const ARQUIVOS = ["./assets/index-uuNhL5p9.js","./assets/index.esm-CnqfNSL8.js","./assets/index.esm-CqxAlCtk.js","./assets/index.esm-HepDqgZl.js","./assets/index.esm-imShkIkx.js","./assets/index.esm-rgndYosk.js","./assets/index-BEQdhwNx.css"]
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest', './icone.svg', './icone-192.png', './icone-512.png', './apple-touch-icon.png', ...ARQUIVOS]).then(() => c.add('./firebase-config.js').catch(() => {}))).then(() => self.skipWaiting())) })
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('guapos-v2-') && k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim())) })
 self.addEventListener('fetch', (e) => {
