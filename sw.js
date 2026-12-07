@@ -1,8 +1,8 @@
 // Guarda o app no aparelho para abrir sem internet. A lista de arquivos é preenchida no build.
-const VERSION = 'guapos-v2-42'
+const VERSION = 'guapos-v2-45'
 // a versão antiga (Old) mora em ./old/ e tem o próprio service worker: não mexer nela
 const OLD = new URL('./old/', self.registration.scope).href
-const ARQUIVOS = ["./assets/index-a9VF7GEz.js","./assets/index.esm-CnqfNSL8.js","./assets/index.esm-CqxAlCtk.js","./assets/index.esm-HepDqgZl.js","./assets/index.esm-imShkIkx.js","./assets/index.esm-rgndYosk.js","./assets/ocrComprovante-BQyaMgae.js","./assets/index-BHFnTgSR.css","./assets/ocr-DF1_vYt7/por.traineddata.gz","./assets/tesseract-core-lstm.wasm-DhgzXyTR.js","./assets/worker.min-32WLk7pY.js"]
+const ARQUIVOS = ["./assets/index-D_pgvN6e.js","./assets/index.esm-CnqfNSL8.js","./assets/index.esm-CqxAlCtk.js","./assets/index.esm-HepDqgZl.js","./assets/index.esm-imShkIkx.js","./assets/index.esm-rgndYosk.js","./assets/ocrComprovante-B7qOMKb3.js","./assets/index-CLDKSxR1.css","./assets/ocr-DF1_vYt7/por.traineddata.gz","./assets/tesseract-core-lstm.wasm-DhgzXyTR.js","./assets/worker.min-32WLk7pY.js"]
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest', './icone.svg', './icone-192.png', './icone-512.png', './apple-touch-icon.png', ...ARQUIVOS]).then(() => c.add('./firebase-config.js').catch(() => {}))).then(() => self.skipWaiting())) })
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('guapos-v2-') && k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim())) })
 self.addEventListener('fetch', (e) => {
